@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#0f172a 0%, #0b1220 100%);
+  font-family: "Comic Relief", system-ui;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* canvas full screen for particles */
+#heart-canvas {
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* main wrapper */
+#wrapper{
+  position: relative;
+  width: 360px;
+  min-height: 640px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius: 18px;
+  padding: 28px 20px 36px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  text-align: center;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Question & answer */
+#question {
+  font-size: 1.4rem;
+  color: #ffb3c1;
+  margin-bottom: 14px;
+  transition: transform .45s ease, opacity .45s ease;
+}
+
+#media-area{
+  width: 100%;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+#gif{
+  max-width: 100%;
+  max-height: 100%;
+  width: 260px;      /* ukuran tetap agar tidak berubah di tiap pertanyaan */
+  height: 220px;     /* ukuran tetap */
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(233,77,88,0.18);
+  transition: transform .45s ease, opacity .45s ease;
+}
+
+/* Jawaban */
+#answer{
+  color: #ffd7de;
+  font-size: 1.05rem;
+  min-height: 36px;
+  margin-top: 6px;
+  transition: transform .45s ease, opacity .45s ease;
+  visibility: visible;
+}
+
+/* Buttons area is positioned so movements don't affect layout */
+#btn-group{
+  position: relative;
+  height: 60px;
+  margin-top: 18px;
+}
+
+/* base style for buttons */
+button {
+  font-family: inherit;
+  font-size: 1.05rem;
+  border: 2px solid transparent;
+  padding: 10px 18px;
+  border-radius: 28px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* yes left fixed */
+.left-btn{
+  position: absolute;
+  left: 28px;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(180deg,#ff6b92,#e94d58);
+  color: white;
+  border: 2px solid rgba(255,255,255,0.06);
+}
+
+/* no right fixed */
+.right-btn{
+  position: absolute;
+  right: 28px;
+  bottom: 0;
+  width: 120px;
+  background: #111827;
+  color: #ff6b92;
+  border: 2px solid rgba(233,77,88,0.2);
+}
+
+/* Next button centered below */
+#controls{
+  margin-top: 28px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.next-btn{
+  background: rgba(233,77,88,1);
+  color: white;
+  width: 120px;
+  border-radius: 20px;
+  padding: 10px 12px;
+  display: inline-block;
+  border: none;
+}
+
+/* show/hide classes for transition */
+.hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* final gallery when finished */
+#final-gallery{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  padding-top: 12px;
+}
+
+/* gift thumbnails in gallery */
+.final-gift{
+  width: 100%;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+  background: rgba(255,255,255,0.02);
+}
+
+/* neon glow for particles (visual blending) */
+.pulse-glow{
+  filter: drop-shadow(0 0 8px rgba(255,100,150,0.9)) drop-shadow(0 0 18px rgba(255,50,120,0.6));
+}
+
+/* responsive smaller screens */
+@media (max-width:420px){
+  #wrapper{ width: 320px; padding: 20px; }
+  #gif{ width: 230px; height: 190px; }
+  .left-btn, .right-btn { width: 110px; }
+}
